@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Special+Elite&family=Cinzel:wght@700&display=swap');
+
+@import "tailwindcss";
+
+body {
+  background-color: #0a0a0a;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(139, 0, 0, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(139, 0, 0, 0.05) 0%, transparent 40%);
+  color: #f0e6d2;
+  font-family: 'Black Ops One', cursive;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Vignette effect */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 20%, rgba(0, 0, 0, 0.7) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Floating particles */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.1;
+  }
+
+  50% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.3;
+  }
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(240, 230, 210, 0.2), transparent),
+    radial-gradient(2px 2px at 60% 70%, rgba(240, 230, 210, 0.2), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(240, 230, 210, 0.2), transparent),
+    radial-gradient(1px 1px at 80% 10%, rgba(240, 230, 210, 0.2), transparent),
+    radial-gradient(2px 2px at 90% 60%, rgba(240, 230, 210, 0.2), transparent);
+  background-size: 200px 200px, 150px 150px, 180px 180px, 220px 220px, 190px 190px;
+  background-position: 0 0, 40px 60px, 130px 270px, 70px 100px, 160px 200px;
+  animation: float 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Realistic Paper Texture */
+.notebook-page {
+  background-color: #fdfbf7;
+  background-image:
+    linear-gradient(90deg, transparent 79px, #abced4 79px, #abced4 81px, transparent 81px),
+    linear-gradient(#eee .1em, transparent .1em);
+  background-size: 100% 2rem;
+  position: relative;
+  box-shadow:
+    0 0 60px rgba(0, 0, 0, 0.2),
+    inset 0 0 100px rgba(0, 0, 0, 0.02),
+    0 10px 50px rgba(0, 0, 0, 0.3);
+  border-left: 3px solid rgba(200, 100, 100, 0.3);
+}
+
+/* Enhanced Paper Grain */
+.notebook-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.6;
+  mix-blend-mode: multiply;
+}
+
+/* Animated Hand Writing Effect */
+.typing-pencil {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  pointer-events: none;
+  z-index: 100;
+  background-image: url('/hand_1.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(5px 10px 15px rgba(0, 0, 0, 0.3));
+  transform-origin: 20% 80%;
+}
+
+/* Remove CSS shapes */
+.typing-pencil::before,
+.typing-pencil::after {
+  content: none;
+}
+
+@keyframes hand-anim {
+
+  0%,
+  100% {
+    background-image: url('/hand_1.png');
+    transform: translate(0, 0);
+  }
+
+  33% {
+    background-image: url('/hand_2.png');
+    transform: translate(2px, -2px);
+  }
+
+  66% {
+    background-image: url('/hand_3.png');
+    transform: translate(1px, 1px);
+  }
+}
+
+.typing-pencil.active {
+  animation: hand-anim 0.3s steps(1) infinite;
+}
+
+/* DEATH text with sword slash effect */
+.death-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Black Ops One', cursive;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ff0000;
+  text-shadow:
+    0 0 20px rgba(255, 0, 0, 1),
+    0 0 40px rgba(255, 0, 0, 0.8),
+    0 0 60px rgba(255, 0, 0, 0.6),
+    0 0 80px rgba(255, 0, 0, 0.4);
+  z-index: 50;
+  pointer-events: none;
+  animation: death-appear 0.5s ease-out forwards;
+  letter-spacing: 0.2em;
+}
+
+@keyframes death-appear {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5) rotate(-10deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2) rotate(5deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+/* Sword slash effect */
+.sword-slash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 49;
+}
+
+.sword-slash::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -100%;
+  width: 200%;
+  height: 8px;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 255, 255, 1) 40%,
+      rgba(200, 200, 255, 1) 50%,
+      rgba(255, 255, 255, 1) 60%,
+      rgba(255, 255, 255, 0) 80%,
+      transparent 100%);
+  transform: translateY(-50%) rotate(-15deg);
+  box-shadow:
+    0 0 20px rgba(255, 255, 255, 1),
+    0 0 40px rgba(200, 200, 255, 0.8),
+    0 0 60px rgba(150, 150, 255, 0.6);
+  animation: sword-slash-anim 0.4s ease-out;
+}
+
+@keyframes sword-slash-anim {
+  0% {
+    left: -100%;
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* Slash impact flash */
+.slash-flash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  pointer-events: none;
+  z-index: 48;
+  animation: flash-anim 0.2s ease-out;
+}
+
+@keyframes flash-anim {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
